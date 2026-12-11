@@ -1,0 +1,297 @@
+/* ==========================================================
+   ICONIFY SECTION — أنماط قسم «مكتبات Iconify»
+   ========================================================== */
+
+/* معاينة الأيقونة داخل البطاقة */
+.card-stage--ify iconify-icon {
+  font-size: 44px;
+  color: var(--accent, #a29bfe);
+  display: inline-block;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.effect:hover .card-stage--ify iconify-icon {
+  filter: drop-shadow(0 0 10px var(--accent, #a29bfe));
+}
+
+/* رسالة التحميل / الخطأ */
+.ify-status {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 15px;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.ify-status i {
+  margin-inline-end: 8px;
+  color: var(--accent-cyan);
+}
+
+.ify-status--error i {
+  color: var(--accent-pink);
+}
+
+/* ---------- حركات الأيقونات العشوائية (anim-1 ... anim-12) ---------- */
+.card-stage--ify iconify-icon.anim-1  { animation-name: ify-rotate; }
+.card-stage--ify iconify-icon.anim-2  { animation-name: ify-scale; }
+.card-stage--ify iconify-icon.anim-3  { animation-name: ify-translate-y; }
+.card-stage--ify iconify-icon.anim-4  { animation-name: ify-translate-x; }
+.card-stage--ify iconify-icon.anim-5  { animation-name: ify-skew-x; }
+.card-stage--ify iconify-icon.anim-6  { animation-name: ify-rotate-scale; }
+.card-stage--ify iconify-icon.anim-7  { animation-name: ify-float-rotate; }
+.card-stage--ify iconify-icon.anim-8  { animation-name: ify-slide-shrink; }
+.card-stage--ify iconify-icon.anim-9  { animation-name: ify-scale-skew; }
+.card-stage--ify iconify-icon.anim-10 { animation-name: ify-bounce; }
+.card-stage--ify iconify-icon.anim-11 { animation-name: ify-pulse; }
+.card-stage--ify iconify-icon.anim-12 { animation-name: ify-swing; }
+
+@keyframes ify-rotate {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+}
+@keyframes ify-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+@keyframes ify-translate-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes ify-translate-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+@keyframes ify-skew-x {
+  0%, 100% { transform: skewX(0deg); }
+  50% { transform: skewX(10deg); }
+}
+@keyframes ify-rotate-scale {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.15); }
+}
+@keyframes ify-float-rotate {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(15deg); }
+}
+@keyframes ify-slide-shrink {
+  0%, 100% { transform: translateX(0) scale(1); }
+  50% { transform: translateX(8px) scale(0.9); }
+}
+@keyframes ify-scale-skew {
+  0%, 100% { transform: scale(1) skewX(0deg); }
+  50% { transform: scale(1.1) skewX(8deg); }
+}
+@keyframes ify-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-10px) scale(1.05); }
+  60% { transform: translateY(-4px) scale(0.98); }
+}
+@keyframes ify-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+@keyframes ify-swing {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-stage--ify iconify-icon {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================
+   زر التخصيص ونافذة المحرر
+   ========================================================== */
+.btn-edit-ify.edited {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+
+.ify-ed-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 3000);
+  background: rgba(5, 5, 20, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ify-ed-sheet {
+  width: min(94vw, 440px);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--bg-modal);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 16px;
+  font-family: var(--font-primary);
+  color: var(--text-primary);
+  direction: rtl;
+}
+
+.ify-ed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ify-ed-head b {
+  color: var(--accent-cyan);
+  direction: ltr;
+  display: inline-block;
+}
+
+.ify-ed-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-card-hover);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.ify-ed-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  margin-bottom: 14px;
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+
+.ify-ed-group {
+  margin-bottom: 12px;
+}
+
+.ify-ed-group label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.ify-ed-group .val {
+  color: var(--accent-cyan);
+  font-size: 11px;
+  direction: ltr;
+}
+
+.ify-ed-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+.ify-ed-group input[type="color"] {
+  width: 44px;
+  height: 32px;
+  border: 1px solid var(--border-medium);
+  border-radius: 8px;
+  background: var(--bg-card-hover);
+  padding: 2px;
+  cursor: pointer;
+}
+
+.ify-ed-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ify-ed-group .ify-ed-check {
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ify-ed-seg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.ify-ed-seg.two { grid-template-columns: repeat(2, 1fr); }
+.ify-ed-seg.five { grid-template-columns: repeat(5, 1fr); }
+
+.ify-ed-seg button {
+  padding: 7px 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-card-hover);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.ify-ed-seg button:hover {
+  border-color: var(--accent-cyan);
+  color: #fff;
+}
+
+.ify-ed-seg button.active {
+  background: rgba(72, 219, 251, 0.15);
+  border-color: rgba(72, 219, 251, 0.5);
+  color: #fff;
+}
+
+.ify-ed-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ify-ed-btn {
+  padding: 10px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.ify-ed-btn:hover {
+  border-color: var(--accent-cyan);
+}
+
+.ify-ed-btn.primary {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  border-color: transparent;
+}
+
+.ify-ed-btn.ghost {
+  grid-column: 1 / -1;
+  color: var(--text-secondary);
+}

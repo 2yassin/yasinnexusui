@@ -1,0 +1,423 @@
+/**
+ * enhancements.css - Phases 1-6 additions (NexusUI)
+ * Strict Mobile-First: الأساس 360px بدون media query، والتوسع حصراً عبر min-width
+ * (400 / 550 / 750 / 992 / 1200 / 1400 / 1792) وفق معمارية الريدمي.
+ */
+
+/* ==========================================================================
+   Phase 1 — Navigation & accessibility
+   ========================================================================== */
+.skip-link {
+  position: fixed;
+  top: -60px;
+  inset-inline-start: 12px;
+  z-index: calc(var(--z-modal) + 10);
+  background: var(--accent-cyan);
+  color: #0a0a1a;
+  font-family: var(--font-primary);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 12px; }
+
+:where(button, a, select, textarea, input):focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.navbar { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
+.navbar.scrolled { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55); }
+
+.nav-link-btn[aria-current="page"],
+.mobile-nav-link[aria-current="page"] { font-weight: 800; }
+
+.back-to-top {
+  position: fixed;
+  inset-inline-start: 14px;
+  bottom: 96px; /* فوق كبسولة السلة العائمة على الهاتف */
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: rgba(15, 12, 41, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--accent-cyan);
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-dock);
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+}
+.back-to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.back-to-top:hover { background: var(--accent-cyan); color: #0a0a1a; }
+
+/* ==========================================================================
+   Phase 2 & 5 — Toolbar tools (view, stage background, sort, favorites)
+   ========================================================================== */
+.toolbar-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.tool-group {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+
+.tool-btn {
+  font-family: var(--font-primary);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  min-width: 34px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: var(--transition-fast);
+}
+.tool-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.tool-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(72, 219, 251, 0.2), rgba(108, 92, 231, 0.3));
+  border-color: rgba(72, 219, 251, 0.5);
+}
+.tool-btn--text {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--border-subtle);
+  height: 36px;
+}
+#favOnlyBtn.active { border-color: var(--accent-rose); color: var(--accent-rose); background: rgba(253, 121, 168, 0.12); }
+
+.tool-count {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pill);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tool-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding-inline: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+.tool-select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding-inline-end: 4px;
+}
+.tool-select-wrap select option { background: #14132b; color: #fff; }
+
+/* ==========================================================================
+   Phase 2 — Component display system
+   ========================================================================== */
+
+/* بطاقات: لا تُرسم خارج الشاشة + حجم تقديري يمنع قفز التمرير */
+.effect {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+.card-footer { gap: 10px; }
+.card-meta { min-width: 0; flex: 1; }
+.card-title { overflow-wrap: anywhere; }
+.card-actions { flex-wrap: wrap; justify-content: flex-end; }
+
+/* تجميد الحركات خارج الشاشة وعند الإيقاف اليدوي */
+.effect.is-offscreen *,
+.effect.is-offscreen *::before,
+.effect.is-offscreen *::after,
+body.anim-paused .effect *,
+body.anim-paused .effect *::before,
+body.anim-paused .effect *::after {
+  animation-play-state: paused !important;
+}
+
+/* خلفيات المعاينة */
+.showcase[data-stage-bg="light"] .card-stage {
+  background: #f1f5f9;
+  border-radius: var(--radius-sm);
+}
+.showcase[data-stage-bg="grid"] .card-stage {
+  background-color: #0b0b1f;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  border-radius: var(--radius-sm);
+}
+
+/* نمط العرض المدمج: عمودان على الهاتف */
+.showcase[data-view="compact"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-inline: 12px;
+}
+.showcase[data-view="compact"] .effect { padding: 10px 8px 8px; min-height: 140px; }
+.showcase[data-view="compact"] .card-stage { padding: 8px 4px; transform-origin: center; }
+.showcase[data-view="compact"] .card-footer { flex-direction: column; align-items: stretch; gap: 8px; }
+.showcase[data-view="compact"] .card-title { font-size: 12px; text-align: center; }
+.showcase[data-view="compact"] .card-cat-tag { display: none; }
+.showcase[data-view="compact"] .card-actions { justify-content: center; gap: 6px; }
+.showcase[data-view="compact"] .btn-card-action { width: 30px; height: 30px; font-size: 12px; }
+
+/* نمط القائمة: عمود واحد */
+.showcase[data-view="list"] { grid-template-columns: 1fr; gap: 10px; }
+.showcase[data-view="list"] .effect { min-height: 120px; }
+
+/* حالات خاصة */
+.showcase > .empty-state,
+.showcase > .load-more-wrap,
+.showcase > .ify-status { grid-column: 1 / -1; }
+
+/* أزرار البطاقة: المفضلة */
+.btn-fav.is-fav {
+  color: var(--accent-rose);
+  border-color: rgba(253, 121, 168, 0.5);
+  background: rgba(253, 121, 168, 0.12);
+}
+.btn-fav:hover { color: var(--accent-rose); }
+
+/* ==========================================================================
+   Phase 3 — Live Editor
+   ========================================================================== */
+.modal-tabs { overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+.modal-tabs::-webkit-scrollbar { display: none; }
+.modal-tab-btn { white-space: nowrap; flex-shrink: 0; }
+
+.editor-pane { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; background: #080814; direction: ltr; }
+.editor-pane[hidden] { display: none; }
+
+.editor-preview-wrap {
+  flex: 0 0 auto;
+  height: 190px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #0a0a1a;
+}
+.editor-preview-wrap iframe { width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.editor-subtabs { display: flex; gap: 4px; }
+.editor-subtab {
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.editor-subtab.active { color: var(--modal-accent); background: rgba(255, 255, 255, 0.08); }
+.editor-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.editor-tool {
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  height: 32px;
+  min-width: 34px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.editor-tool:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.editor-tool--primary { color: #0a0a1a; background: var(--modal-accent); border-color: transparent; }
+.editor-tool--primary:hover { color: #0a0a1a; filter: brightness(1.15); background: var(--modal-accent); }
+
+.editor-area {
+  flex: 1 0 220px;
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  font-family: var(--font-code) !important;
+  font-size: 13px;
+  line-height: 1.65;
+  padding: 14px;
+  tab-size: 2;
+  direction: ltr !important;
+  text-align: left !important;
+  white-space: pre;
+  overflow: auto;
+}
+.editor-area[hidden] { display: none; }
+.editor-area:focus { outline: none; box-shadow: inset 0 0 0 1px var(--modal-accent); }
+
+/* ==========================================================================
+   Phase 4 — Basket & export
+   ========================================================================== */
+.drawer-secondary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.drawer-mini-btn {
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 8px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.drawer-mini-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: var(--border-medium); }
+
+.basket-item { flex-wrap: wrap; }
+.basket-item-content { flex: 1; min-width: 0; }
+.basket-item-tools {
+  display: flex;
+  gap: 4px;
+  flex-basis: 100%;
+  justify-content: flex-end;
+  border-top: 1px dashed rgba(255, 255, 255, 0.06);
+  padding-top: 8px;
+}
+.basket-tool {
+  width: 30px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.basket-tool:hover:not(:disabled) { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.basket-tool:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* معاينة معزولة للعناصر المعدّلة/المستوردة: مسرح 190x130 × scale(0.40) = 76x52 */
+.mini-live-stage.mini-live-stage--frame { height: 130px !important; }
+.mini-frame { width: 190px; height: 130px; border: 0; background: transparent; pointer-events: none; display: block; }
+
+/* ==========================================================================
+   Phase 6 — Motion & performance hygiene
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .back-to-top, .navbar, .skip-link { transition: none; }
+}
+
+/* ==========================================================================
+   Progressive Min-Width Breakpoints (400 → 1792)
+   ========================================================================== */
+
+/* 1. min-width: 400px */
+@media (min-width: 400px) {
+  .showcase[data-view="compact"] { gap: 12px; padding-inline: 16px; }
+}
+
+/* 2. min-width: 550px */
+@media (min-width: 550px) {
+  .drawer-secondary-actions { grid-template-columns: repeat(4, 1fr); }
+  .drawer-mini-btn { flex-direction: column; gap: 3px; font-size: 11px; }
+  .editor-preview-wrap { height: 220px; }
+
+  .showcase[data-view="compact"] { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .showcase[data-view="list"] .effect { flex-direction: row; align-items: center; gap: 16px; min-height: 100px; }
+  .showcase[data-view="list"] .card-stage { flex: 0 0 200px; padding: 8px; }
+  .showcase[data-view="list"] .card-footer { border-top: none; padding-top: 0; flex: 1; }
+}
+
+/* 3. min-width: 750px */
+@media (min-width: 750px) {
+  .editor-preview-wrap { height: 250px; }
+  .showcase[data-view="list"] .card-stage { flex-basis: 260px; }
+}
+
+/* 4. min-width: 992px */
+@media (min-width: 992px) {
+  .back-to-top { bottom: 28px; }
+  .editor-pane { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
+  .editor-pane[hidden] { display: none; }
+  .editor-preview-wrap { grid-column: 1; grid-row: 1 / span 2; height: auto; min-height: 320px; border-bottom: none; border-inline-end: 1px solid var(--border-subtle); }
+  .editor-toolbar { grid-column: 2; grid-row: 1; }
+  .editor-area { grid-column: 2; grid-row: 2; }
+  .showcase[data-view="compact"] { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+
+/* 5. min-width: 1200px */
+@media (min-width: 1200px) {
+  .showcase[data-view="list"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .showcase[data-view="compact"] { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+}
+
+/* 6. min-width: 1400px */
+@media (min-width: 1400px) {
+  .showcase[data-view="compact"] { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+/* 7. min-width: 1792px */
+@media (min-width: 1792px) {
+  .showcase[data-view="compact"] { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+}

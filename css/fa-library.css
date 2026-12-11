@@ -1,0 +1,77 @@
+/* ==========================================================
+   FA LIBRARY — أنماط قسم «مكتبة الأيقونات»
+   ========================================================== */
+
+/* معاينة الأيقونة داخل البطاقة */
+.card-stage--fa svg,
+.card-stage--fa i {
+  color: var(--accent, #48dbfb);
+  transition: var(--transition-fast);
+}
+
+.card-stage--fa i {
+  font-size: 40px;
+}
+
+.card-stage--fa svg {
+  width: 44px;
+  height: 44px;
+  fill: currentColor;
+}
+
+.effect:hover .card-stage--fa svg,
+.effect:hover .card-stage--fa i {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 10px var(--accent, #48dbfb));
+}
+
+/* زر النسخ السريع */
+.btn-copy-quick.copied,
+.btn-copy-svg.copied {
+  background: rgba(0, 184, 148, 0.15);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+/* زر «عرض المزيد» */
+.load-more-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 8px;
+}
+
+.btn-load-more {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 32px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-load-more:hover {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 15px rgba(108, 92, 231, 0.4);
+}
+
+/* ==========================================================
+   روابط التنقل الخارجية (مثل «مكتبات Iconify»)
+   ========================================================== */
+a.nav-link-btn {
+  text-decoration: none;
+}
+
+/* ضغط أزرار التنقل على الشاشات المتوسطة لاستيعاب 5 عناصر */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .nav-link-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+    gap: 6px;
+  }
+}
